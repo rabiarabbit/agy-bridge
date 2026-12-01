@@ -160,9 +160,15 @@ Verified with 0.1.0 installed from this marketplace, in a fresh session:
 
 Fixed in 0.1.1: the frontmatter of `agents/worker.md` was not valid YAML (an unquoted `": "` in the description), so Claude Code ignored all of it. The worker ran on the main session's model with every tool instead of on Haiku with Bash only, and `omitClaudeMd` and `maxTurns` did not apply. `test/frontmatter.test.mjs` now checks the frontmatter.
 
+Verified with 0.1.1 installed, in a fresh session whose main model was Sonnet:
+- `agy:worker` is listed with its own description and `Tools: Bash`;
+- every request in the worker's transcript went to Haiku (14 of 14);
+- the worker has no tool besides Bash, and the global CLAUDE.md no longer reaches it;
+- the worker's context per relay turn fell from about 90k tokens in 0.1.0 to 11k–13k;
+- with the allow rules from [Claude Code's auto mode](#claude-codes-auto-mode), the first `agy-bridge run` passed without a retry.
+
 Not yet verified:
-- that the 0.1.1 worker runs on Haiku with only the Bash tool;
-- the token savings from `omitClaudeMd`;
+- whether `maxTurns` and `color` apply (the transcript does not show them);
 - macOS and Linux.
 
 ## Install
