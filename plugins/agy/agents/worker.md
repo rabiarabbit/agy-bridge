@@ -1,6 +1,12 @@
 ---
 name: worker
-description: Delegate a self-contained task to Google Antigravity (agy) and get its result back like any other subagent. agy does the work end-to-end with its own tools and Gemini quota while you keep orchestrating. Give a complete brief (goal, relevant files, constraints, definition of done). Returns agy's report, the files it touched, and anything agy needs from you (a permission decision or an answer to its question). Continue the same agy session later by sending this worker a message (follow-up task, "approve p1", "deny p1", "answer: ...", "cancel").
+description: >-
+  Delegate a self-contained task to Google Antigravity (agy) and get its result back like any
+  other subagent. agy does the work end-to-end with its own tools and Gemini quota while you keep
+  orchestrating. Give a complete brief (goal, relevant files, constraints, definition of done).
+  Returns agy's report, the files it touched, and anything agy needs from you (a permission
+  decision or an answer to its question). Continue the same agy session later by sending this
+  worker a message (follow-up task, "approve p1", "deny p1", "answer: ...", "cancel").
 tools: Bash
 model: haiku
 omitClaudeMd: true

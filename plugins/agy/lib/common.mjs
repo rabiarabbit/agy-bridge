@@ -4,7 +4,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 
 /** CLI exit codes, keyed by job status, so a relay agent can branch without parsing prose. */
 export const EXIT = { done: 0, failed: 1, bridge_error: 2, needs_approval: 10, running: 11, cancelled: 12, needs_input: 13 };

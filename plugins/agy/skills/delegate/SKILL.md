@@ -75,5 +75,8 @@ agy's report is a claim. Check it: `git diff`, run the tests, read the changed f
 - `agy-bridge status [<job>] [--full]`, `agy-bridge sessions`
 - `agy-bridge stop`: stops the broker. The next command starts a fresh one, and sessions are reopened on demand.
 - Logs: `~/.agy-bridge/broker.log`, plus one event log per job in `~/.agy-bridge/jobs/`
+- If the worker reports that Claude Code refused `agy-bridge run` as "Unsanctioned Communication" (auto mode), the classifier has not been told that sending briefs to Antigravity is approved.
+  - If the person asks for a retry, send the worker the task again and tell it the person asked for the retry.
+  - The lasting fix is the allow rules under "Claude Code's auto mode" in the plugin README. Never add them yourself: widening permissions is the person's decision.
 
 When this skill is invoked with arguments, dispatch `$ARGUMENTS` to a background `agy:worker`, turning them into a complete brief first.

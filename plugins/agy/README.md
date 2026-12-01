@@ -23,6 +23,7 @@ Claude ── Agent(subagent_type: "agy:worker", run_in_background) ──▶ ag
 | `lib/policy.mjs` | Approval policy: which agy requests pass without asking |
 | `hooks/hooks.json`, `scripts/guard-worker.mjs` | Keeps `agy:worker` from running anything but `agy-bridge` / `git status|diff` |
 | `test/policy.test.mjs` | `node --test plugins/agy/test/policy.test.mjs` |
+| `test/frontmatter.test.mjs` | `node --test plugins/agy/test/frontmatter.test.mjs`: the agent and skill frontmatter is valid YAML with the intended settings |
 
 ## CLI
 
@@ -70,6 +71,20 @@ A session stays on the profile it was created with. `AGY_BRIDGE_PROFILE` changes
   To apply the command deny list, set `AGY_BRIDGE_DEFAULT_MODE=default`. It costs nothing extra: the policy answers instantly and nobody is interrupted.
 - **Parked requests** (`auto` and `ask` policies only) wait as long as needed; this was tested with a 75 s wait. The broker never picks "always" options, which would write permanent rules into agy's settings.
 - **Questions.** agy's `ask_question` tool doesn't call the client. Instead it puts the question in its reply, leaves the tool call pending, and ends the turn. The broker turns that into `needs_input` with the structured questions, and the answer is the next prompt in the same session. A brief that says "make reasonable assumptions instead of asking" avoids most of these stops.
+
+## Claude Code's auto mode
+
+In Claude Code's auto permission mode, the classifier can refuse the worker's `agy-bridge run` as "Unsanctioned Communication". This is not a misreading. The brief, and the files agy reads, go to Antigravity's backend, and the classifier does not know you approved that channel. A retry that you explicitly ask for usually passes.
+
+To let these calls through on the first try, add these rules to `permissions.allow` in your own `~/.claude/settings.json`:
+
+```json
+"Bash(agy-bridge run *)",
+"Bash(agy-bridge respond *)",
+"Bash(agy-bridge wait *)"
+```
+
+They widen what runs without asking, so add them only if you accept that. The plugin never changes your settings.
 
 ## Other behavior
 
@@ -122,7 +137,7 @@ Before the rewrite, a maintainer's public answer said consumer sign-ins could no
 
 ## Verification status
 
-Tested on 2026-12-01 with Windows 11, agy 1.5.20, and Claude Code 2.1.327.
+Tested on 2026-12-01 with Windows 11, agy 1.5.20, and Claude Code 2.1.327 and 2.1.331.
 
 Verified end to end:
 - broker lifecycle and restart;
@@ -132,12 +147,23 @@ Verified end to end:
 - questions as `needs_input`;
 - lean and full profiles side by side;
 - edits isolated in a `.claude/worktrees/...` worktree;
-- a background haiku relay with approve-then-continue and an in-session follow-up;
+- a background relay with approve-then-continue and an in-session follow-up;
 - policy unit tests and guard-hook unit tests.
 
 Also verified: the `turbo` policy (default) and agy's `auto` mode (default) live. The command deny list applied in agy's `default` mode, and writes outside the directory were refused in both modes.
 
-Not yet verified with the plugin installed in a real session: the `agy:worker` type name, `bin/` on PATH, the guard hook firing live, and the token savings from `omitClaudeMd`. macOS and Linux are untested.
+Verified with 0.1.0 installed from this marketplace, in a fresh session:
+- `agy:worker` and `/agy:delegate` are available, and `agy-bridge` is on the Bash PATH;
+- a background `agy:worker` task ran end to end, and its job appeared in `live.json` with the session's `origin`;
+- the guard hook fires live: the worker's `echo` was refused, and the main session's commands were not affected;
+- the agy-live pane opened by itself when the job started, and refreshed while the job ran.
+
+Fixed in 0.1.1: the frontmatter of `agents/worker.md` was not valid YAML (an unquoted `": "` in the description), so Claude Code ignored all of it. The worker ran on the main session's model with every tool instead of on Haiku with Bash only, and `omitClaudeMd` and `maxTurns` did not apply. `test/frontmatter.test.mjs` now checks the frontmatter.
+
+Not yet verified:
+- that the 0.1.1 worker runs on Haiku with only the Bash tool;
+- the token savings from `omitClaudeMd`;
+- macOS and Linux.
 
 ## Install
 

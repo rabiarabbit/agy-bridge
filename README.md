@@ -44,6 +44,7 @@ In the desktop app, `/plugin` does not run. Instead:
 - Ask Claude to give a task to agy, or run `/agy:delegate <task>`.
 - `/agy-live` opens the pane. The pane also opens by itself when the session starts an agy job.
 - `agy-bridge health` checks the broker and agy. `agy-bridge stop` stops the broker.
+- In Claude Code's auto permission mode, the first `agy-bridge run` can be refused. [Claude Code's auto mode](plugins/agy/README.md#claude-codes-auto-mode) explains why, and which allow rules prevent it.
 
 ## Terms of use
 
@@ -80,7 +81,7 @@ On the Claude side, everything runs inside the unmodified Claude Code with your 
 
 ## Status
 
-Prototype, version 0.1.0. What has and hasn't been verified is listed in [plugins/agy/README.md](plugins/agy/README.md#verification-status).
+Prototype: `agy` 0.1.1, `agy-live` 0.1.0. What has and hasn't been verified is listed in [plugins/agy/README.md](plugins/agy/README.md#verification-status).
 
 ## License
 
