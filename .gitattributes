@@ -1,0 +1,3 @@
+* text=auto
+*.cmd text eol=crlf
+plugins/agy/bin/agy-bridge text eol=lf

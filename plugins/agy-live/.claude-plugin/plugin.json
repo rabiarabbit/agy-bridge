@@ -1,0 +1,8 @@
+{
+  "name": "agy-live",
+  "version": "0.1.0",
+  "description": "A live pane beside the chat with the Antigravity (agy) jobs this session runs through agy-bridge",
+  "author": { "name": "rabiarabbit" },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

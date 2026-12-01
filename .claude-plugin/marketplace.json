@@ -1,0 +1,19 @@
+{
+  "name": "agy-bridge",
+  "owner": { "name": "rabiarabbit" },
+  "metadata": {
+    "description": "Unofficial Claude Code plugins for the Antigravity CLI (agy): delegate tasks to agy over ACP, and watch its jobs live in a pane."
+  },
+  "plugins": [
+    {
+      "name": "agy",
+      "source": "./plugins/agy",
+      "description": "Unofficial: hand tasks to the Antigravity CLI (agy) as a Claude Code subagent over ACP, through a local broker."
+    },
+    {
+      "name": "agy-live",
+      "source": "./plugins/agy-live",
+      "description": "A live pane beside the chat with the agy jobs this session runs through the agy plugin."
+    }
+  ]
+}

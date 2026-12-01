@@ -1,0 +1,9 @@
+{
+  "name": "agy",
+  "displayName": "agy subagent (unofficial)",
+  "version": "0.1.0",
+  "description": "Unofficial: use the Google Antigravity CLI (agy) as a Claude Code subagent over ACP: background dispatch, session reuse, and permission round-trips through a local broker.",
+  "author": { "name": "rabiarabbit" },
+  "license": "MIT",
+  "keywords": ["antigravity", "agy", "acp", "subagent", "gemini"]
+}

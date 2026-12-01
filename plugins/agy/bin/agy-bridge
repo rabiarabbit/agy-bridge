@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# agy-bridge: CLI for the agy ACP broker (lib/cli.mjs). Run `agy-bridge help`.
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec node "$DIR/../lib/cli.mjs" "$@"
